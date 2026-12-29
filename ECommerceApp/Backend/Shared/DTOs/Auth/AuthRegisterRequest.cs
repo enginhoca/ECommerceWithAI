@@ -1,3 +1,11 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Shared.DTOs.Auth;
 
-public record AuthRegisterRequest(string Email, string Password, string FirstName, string LastName, string Address, Gender Gender);
+public record AuthRegisterRequest(
+    [Required, EmailAddress] string Email,
+    [Required, MinLength(6)] string Password,
+    [Required] string FirstName,
+    [Required] string LastName,
+    [Required] string Address,
+    Gender Gender);

@@ -11,6 +11,7 @@ public class ProductCreateRequest
     public string? Description { get; set; }
     public decimal Price { get; set; }
     public int Stock { get; set; }
+    public List<int> CategoryIds { get; set; } = new();
     public IFormFile? Image { get; set; }
 }
 
@@ -24,9 +25,10 @@ public class ProductUpdateRequest
     public string? Description { get; set; }
     public decimal? Price { get; set; }
     public int? Stock { get; set; }
+    public List<int>? CategoryIds { get; set; }
     public IFormFile? Image { get; set; }
 }
 
-public record ProductResponse(int Id, string Name, string? Description, decimal Price, int Stock, string? ImageUrl, DateTime CreatedDate, bool IsDeleted);
+public record ProductResponse(int Id, string Name, string? Description, decimal Price, int Stock, string? ImageUrl, ICollection<CategoryListItemDto> Categories, DateTime CreatedDate, bool IsDeleted);
 
 public record ProductListItemDto(int Id, string Name, decimal Price, int Stock, string? ImageUrl);
