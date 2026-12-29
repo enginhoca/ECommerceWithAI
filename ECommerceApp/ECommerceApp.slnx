@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Backend/">
+    <Project Path="Backend/API/API.csproj" />
+    <Project Path="Backend/Business/Business.csproj" />
+    <Project Path="Backend/Data/Data.csproj" />
+    <Project Path="Backend/Entities/Entities.csproj" />
+    <Project Path="Backend/Shared/Shared.csproj" />
+  </Folder>
+  <Folder Name="/Frontend/">
+    <Project Path="Frontend/MVC/MVC.csproj" />
+  </Folder>
+</Solution>
