@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Shared;
 using Shared.DTOs.Order;
 using Frontend.MVC.Services;
+using NToastNotify;
 
 namespace MVC.Controllers;
 
@@ -10,10 +11,12 @@ namespace MVC.Controllers;
 public class OrderController : Controller
 {
     private readonly IApiClient _apiClient;
+    private readonly IToastNotification _toastNotification;
 
-    public OrderController(IApiClient apiClient)
+    public OrderController(IApiClient apiClient, IToastNotification toastNotification)
     {
         _apiClient = apiClient;
+        _toastNotification = toastNotification;
     }
 
     public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
@@ -29,7 +32,7 @@ public class OrderController : Controller
         try
         {
             await _apiClient.PostAsync<object, ResponseDTO<OrderResponse>>("/api/orders/checkout", new { }, cancellationToken);
-            TempData["Success"] = "Sipariş oluşturuldu.";
+            _toastNotification.AddSuccessToastMessage("Sipariş oluşturuldu.");
             return RedirectToAction(nameof(Index));
         }
         catch (HttpRequestException ex)
@@ -51,7 +54,7 @@ public class OrderController : Controller
                 }
             }
 
-            TempData["Error"] = message;
+            _toastNotification.AddErrorToastMessage(message);
             return RedirectToAction("Index", "Cart");
         }
     }

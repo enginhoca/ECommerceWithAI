@@ -13,11 +13,13 @@ public class ProductService : IProductService
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
+    private readonly IImageService _imageService;
 
-    public ProductService(IUnitOfWork unitOfWork, IMapper mapper)
+    public ProductService(IUnitOfWork unitOfWork, IMapper mapper, IImageService imageService)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _imageService = imageService;
     }
 
     public async Task<ResponseDTO<List<ProductListItemDto>>> GetAllAsync(CancellationToken cancellationToken = default)
@@ -58,6 +60,15 @@ public class ProductService : IProductService
 
         var product = _mapper.Map<Product>(request);
         product.CreatedDate = DateTime.UtcNow;
+
+        if (request.Image is not null)
+        {
+            var uploadResult = await _imageService.UploadAsync(request.Image, cancellationToken);
+            if (uploadResult.IsSuccess)
+            {
+                product.ImageUrl = uploadResult.Data;
+            }
+        }
         if (request.CategoryIds is not null)
         {
             foreach (var cid in request.CategoryIds)
@@ -85,6 +96,15 @@ public class ProductService : IProductService
         if (product is null)
         {
             return ResponseDTO<ProductResponse>.Fail("Ürün bulunamadı.", 404);
+        }
+
+        if (request.Image is not null)
+        {
+            var uploadResult = await _imageService.UploadAsync(request.Image, cancellationToken);
+            if (uploadResult.IsSuccess)
+            {
+                product.ImageUrl = uploadResult.Data;
+            }
         }
 
         _mapper.Map(request, product);

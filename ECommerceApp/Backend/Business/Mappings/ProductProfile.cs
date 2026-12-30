@@ -16,7 +16,7 @@ public class ProductProfile : Profile
                 src.Description,
                 src.Price,
                 src.Stock,
-                null,
+                src.ImageUrl,
                 src.ProductCategories
                     .Where(pc => pc.Category != null)
                     .Select(pc => new CategoryListItemDto(pc.Category.Id, pc.Category.Name, pc.Category.Description))
@@ -29,7 +29,7 @@ public class ProductProfile : Profile
                 src.Name,
                 src.Price,
                 src.Stock,
-                null,
+                src.ImageUrl,
                 src.ProductCategories
                     .Where(pc => pc.Category != null)
                     .Select(pc => new CategoryListItemDto(pc.Category.Id, pc.Category.Name, pc.Category.Description))

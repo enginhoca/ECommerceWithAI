@@ -39,7 +39,13 @@ builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<ICartService, CartService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
-builder.Services.AddScoped<IImageService>(sp => new ImageService(builder.Environment.WebRootPath));
+var webRootPath = builder.Environment.WebRootPath;
+if (string.IsNullOrWhiteSpace(webRootPath))
+{
+    webRootPath = Path.Combine(builder.Environment.ContentRootPath, "wwwroot");
+}
+Directory.CreateDirectory(webRootPath);
+builder.Services.AddScoped<IImageService>(sp => new ImageService(webRootPath));
 
 // Identity
 builder.Services.AddIdentity<AppUser, IdentityRole>()
@@ -107,6 +113,8 @@ if (app.Environment.IsDevelopment())
         options.Title = "ECommerceApp API";
     });
 }
+
+app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();

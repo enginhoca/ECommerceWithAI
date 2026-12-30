@@ -8,6 +8,14 @@
     {
         <div class="col">
             <div class="card h-100">
+                @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                {
+                    <img src="http://localhost:5217@(product.ImageUrl)" class="card-img-top" alt="@product.Name" style="height:180px;object-fit:cover;" onerror="this.style.display='none';" />
+                }
+                else
+                {
+                    <div class="bg-light d-flex align-items-center justify-content-center" style="height:180px;">Görsel yok</div>
+                }
                 <div class="card-body">
                     <h5 class="card-title">@product.Name</h5>
                     <p class="card-text">@product.Price.ToString("C")</p>
