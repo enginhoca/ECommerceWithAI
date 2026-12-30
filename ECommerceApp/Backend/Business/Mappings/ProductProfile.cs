@@ -1,5 +1,6 @@
 using AutoMapper;
 using Entities;
+using Shared.DTOs.Category;
 using Shared.DTOs.Product;
 
 namespace Business.Mappings;
@@ -23,7 +24,16 @@ public class ProductProfile : Profile
                 src.CreatedDate,
                 src.IsDeleted));
         CreateMap<Product, ProductListItemDto>()
-            .ConstructUsing(src => new ProductListItemDto(src.Id, src.Name, src.Price, src.Stock, null));
+            .ConstructUsing(src => new ProductListItemDto(
+                src.Id,
+                src.Name,
+                src.Price,
+                src.Stock,
+                null,
+                src.ProductCategories
+                    .Where(pc => pc.Category != null)
+                    .Select(pc => new CategoryListItemDto(pc.Category.Id, pc.Category.Name, pc.Category.Description))
+                    .ToList()));
 
         CreateMap<ProductCreateRequest, Product>()
             .ForMember(dest => dest.Id, opt => opt.Ignore())

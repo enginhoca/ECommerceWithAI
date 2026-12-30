@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Http;
+using Shared.DTOs.Category;
 
 namespace Shared.DTOs.Product;
 
@@ -31,4 +32,4 @@ public class ProductUpdateRequest
 
 public record ProductResponse(int Id, string Name, string? Description, decimal Price, int Stock, string? ImageUrl, ICollection<CategoryListItemDto> Categories, DateTime CreatedDate, bool IsDeleted);
 
-public record ProductListItemDto(int Id, string Name, decimal Price, int Stock, string? ImageUrl);
+public record ProductListItemDto(int Id, string Name, decimal Price, int Stock, string? ImageUrl, ICollection<CategoryListItemDto> Categories);

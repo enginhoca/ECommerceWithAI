@@ -78,7 +78,10 @@ public class ProductService : IProductService
 
     public async Task<ResponseDTO<ProductResponse>> UpdateAsync(ProductUpdateRequest request, CancellationToken cancellationToken = default)
     {
-        var product = await _unitOfWork.Repository<Product>().GetByIdAsync(request.Id, cancellationToken);
+        var product = await _unitOfWork.Repository<Product>()
+            .Query()
+            .Include(p => p.ProductCategories)
+            .FirstOrDefaultAsync(p => p.Id == request.Id, cancellationToken);
         if (product is null)
         {
             return ResponseDTO<ProductResponse>.Fail("Ürün bulunamadı.", 404);
@@ -88,8 +91,17 @@ public class ProductService : IProductService
         product.UpdatedDate = DateTime.UtcNow;
         if (request.CategoryIds is not null)
         {
-            product.ProductCategories.Clear();
-            foreach (var cid in request.CategoryIds)
+            // Yalnızca farkı uygula: çıkarılan kategorileri sil, yeni gelenleri ekle, ortak olanlara dokunma.
+            var removed = product.ProductCategories
+                .Where(pc => !request.CategoryIds.Contains(pc.CategoryId))
+                .ToList();
+            foreach (var productCategory in removed)
+            {
+                product.ProductCategories.Remove(productCategory);
+            }
+
+            var existingIds = product.ProductCategories.Select(pc => pc.CategoryId).ToHashSet();
+            foreach (var cid in request.CategoryIds.Distinct().Where(cid => !existingIds.Contains(cid)).ToList())
             {
                 product.ProductCategories.Add(new ProductCategory { ProductId = product.Id, CategoryId = cid, CreatedDate = DateTime.UtcNow });
             }
@@ -157,6 +169,7 @@ public class ProductService : IProductService
             .Query()
             .AsExpandable()
             .Where(predicate)
+            .Include(p => p.ProductCategories).ThenInclude(pc => pc.Category)
             .AsNoTracking()
             .ToListAsync(cancellationToken);
 
