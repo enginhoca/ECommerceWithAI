@@ -1,8 +1,34 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var products = ViewBag.Products as List<Shared.DTOs.Product.ProductListItemDto> ?? new();
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var product in products)
+    {
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@product.Name</h5>
+                    <p class="card-text">@product.Price.ToString("C")</p>
+                    <p class="card-text">Stok: @product.Stock</p>
+                </div>
+                <div class="card-footer d-flex gap-2">
+                    <a asp-controller="Home" asp-action="Detail" asp-route-id="@product.Id" class="btn btn-outline-primary btn-sm">Detay</a>
+                    @if (product.Stock > 0)
+                    {
+                        <form asp-controller="Cart" asp-action="Add" method="post" class="d-inline">
+                            <input type="hidden" name="productId" value="@product.Id" />
+                            <input type="hidden" name="quantity" value="1" />
+                            <button type="submit" class="btn btn-primary btn-sm">Sepete Ekle</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn btn-secondary btn-sm" disabled>Stokta Yok</button>
+                    }
+                </div>
+            </div>
+        </div>
+    }
 </div>

@@ -1,0 +1,31 @@
+@model List<Shared.DTOs.Order.OrderListItemDto>
+@{
+    ViewData["Title"] = "Sipariş Yönetimi";
+}
+<h2>Sipariş Yönetimi</h2>
+<table class="table table-bordered">
+    <thead><tr><th>Id</th><th>Tutar</th><th>Tarih</th><th>Durum</th><th>Güncelle</th></tr></thead>
+    <tbody>
+        @foreach (var o in Model)
+        {
+            <tr>
+                <td>@o.Id</td>
+                <td>@o.TotalAmount</td>
+                <td>@o.OrderDate</td>
+                <td>@o.Status</td>
+                <td>
+                    <form asp-area="Admin" asp-controller="Orders" asp-action="UpdateStatus" method="post" class="d-flex gap-2">
+                        <input type="hidden" name="id" value="@o.Id" />
+                        <select name="status" class="form-select form-select-sm">
+                            @for (int i = 0; i <= 5; i++)
+                            {
+                                <option value="@i" selected="@(i == (int)o.Status)">@((Shared.OrderStatus)i)</option>
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary">Kaydet</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

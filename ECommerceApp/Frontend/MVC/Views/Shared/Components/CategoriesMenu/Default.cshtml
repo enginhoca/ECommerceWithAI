@@ -1,0 +1,5 @@
+@model IEnumerable<Shared.DTOs.Category.CategoryListItemDto>
+@foreach (var category in Model)
+{
+    <li><a class="dropdown-item" href="/?categoryId=@category.Id">@category.Name</a></li>
+}

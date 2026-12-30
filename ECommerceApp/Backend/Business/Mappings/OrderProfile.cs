@@ -9,10 +9,31 @@ public class OrderProfile : Profile
     public OrderProfile()
     {
         CreateMap<OrderItem, OrderItemDto>()
-            .ForMember(dest => dest.ProductName, opt => opt.Ignore())
-            .ForMember(dest => dest.TotalPrice, opt => opt.MapFrom(src => src.Quantity * src.UnitPrice));
+            .ConstructUsing(src => new OrderItemDto(
+                src.Id,
+                src.ProductId,
+                src.Product != null ? src.Product.Name : string.Empty,
+                src.Quantity,
+                src.UnitPrice,
+                src.Quantity * src.UnitPrice));
+
         CreateMap<Order, OrderResponse>()
-            .ForMember(dest => dest.Items, opt => opt.MapFrom(src => src.OrderItems));
+            .ConstructUsing(src => new OrderResponse(
+                src.Id,
+                src.AppUserId,
+                src.TotalAmount,
+                src.OrderDate,
+                src.Status,
+                src.OrderItems.Select(oi => new OrderItemDto(
+                    oi.Id,
+                    oi.ProductId,
+                    oi.Product != null ? oi.Product.Name : string.Empty,
+                    oi.Quantity,
+                    oi.UnitPrice,
+                    oi.Quantity * oi.UnitPrice)).ToList(),
+                src.CreatedDate,
+                src.IsDeleted));
+
         CreateMap<Order, OrderListItemDto>();
     }
 }

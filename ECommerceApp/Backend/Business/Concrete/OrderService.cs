@@ -75,18 +75,43 @@ public class OrderService : IOrderService
         }
 
         var request = new OrderCreateRequest(cart.CartItems.Select(ci => new OrderItemCreateRequest(ci.ProductId, ci.Quantity)).ToList());
-        var result = await CreateAsync(userId, request, cancellationToken);
 
-        if (result.IsSuccess)
+        var transaction = await _unitOfWork.BeginTransactionAsync(cancellationToken);
+        try
         {
-            foreach (var item in cart.CartItems.ToList())
-            {
-                _unitOfWork.Repository<CartItem>().Remove(item);
-            }
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
-        }
+            var result = await CreateAsync(userId, request, cancellationToken);
 
-        return result;
+            if (result.IsSuccess)
+            {
+                foreach (var item in cart.CartItems.ToList())
+                {
+                    _unitOfWork.Repository<CartItem>().Remove(item);
+                }
+                await _unitOfWork.SaveChangesAsync(cancellationToken);
+            }
+
+            await _unitOfWork.CommitTransactionAsync(cancellationToken);
+            return result;
+        }
+        catch
+        {
+            await _unitOfWork.RollbackTransactionAsync(cancellationToken);
+            throw;
+        }
+        finally
+        {
+            await transaction.DisposeAsync();
+        }
+    }
+
+    public async Task<ResponseDTO<List<OrderListItemDto>>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        var orders = await _unitOfWork.Repository<Order>()
+            .Query()
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+
+        return ResponseDTO<List<OrderListItemDto>>.Success(_mapper.Map<List<OrderListItemDto>>(orders));
     }
 
     public async Task<ResponseDTO<OrderResponse>> GetByIdAsync(int id, CancellationToken cancellationToken = default)

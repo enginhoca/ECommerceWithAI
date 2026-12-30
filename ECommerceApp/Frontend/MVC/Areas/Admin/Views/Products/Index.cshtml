@@ -1,0 +1,27 @@
+@model List<Shared.DTOs.Product.ProductListItemDto>
+@{
+    ViewData["Title"] = "Ürün Yönetimi";
+}
+<h2>Ürün Yönetimi</h2>
+<a asp-area="Admin" asp-controller="Products" asp-action="Create" class="btn btn-success mb-3">Yeni Ürün</a>
+<table class="table table-bordered">
+    <thead><tr><th>Id</th><th>Ad</th><th>Fiyat</th><th>Stok</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Id</td>
+                <td>@p.Name</td>
+                <td>@p.Price</td>
+                <td>@p.Stock</td>
+                <td>
+                    <a asp-area="Admin" asp-controller="Products" asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                    <form asp-area="Admin" asp-controller="Products" asp-action="Delete" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@p.Id" />
+                        <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -27,6 +27,17 @@ public class ProductsController : CustomControllerBase
         return CreateResult(await _productService.GetByIdAsync(id, cancellationToken));
     }
 
+    [HttpGet("filter")]
+    public async Task<IActionResult> GetFiltered(
+        [FromQuery] string? search,
+        [FromQuery] decimal? minPrice,
+        [FromQuery] decimal? maxPrice,
+        [FromQuery] int? categoryId,
+        CancellationToken cancellationToken)
+    {
+        return CreateResult(await _productService.GetFilteredAsync(search, minPrice, maxPrice, categoryId, cancellationToken));
+    }
+
     [Authorize(Roles = "Admin")]
     [HttpPost]
     [Consumes("multipart/form-data")]

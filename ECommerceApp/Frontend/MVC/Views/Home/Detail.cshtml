@@ -1,0 +1,26 @@
+@model Shared.DTOs.Product.ProductResponse
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="card">
+    <div class="card-body">
+        <h3>@Model.Name</h3>
+        <p>@Model.Description</p>
+        <p>Fiyat: @Model.Price.ToString("C")</p>
+        <p>Stok: @Model.Stock</p>
+        <p>Kategoriler: @string.Join(", ", Model.Categories.Select(c => c.Name))</p>
+        @if (Model.Stock > 0)
+        {
+            <form asp-controller="Cart" asp-action="Add" method="post">
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <input type="hidden" name="quantity" value="1" />
+                <button type="submit" class="btn btn-primary">Sepete Ekle</button>
+            </form>
+        }
+        else
+        {
+            <button type="button" class="btn btn-secondary" disabled>Stokta Yok</button>
+        }
+    </div>
+</div>

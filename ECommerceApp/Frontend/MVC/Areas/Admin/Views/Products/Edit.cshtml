@@ -1,0 +1,39 @@
+@model ProductResponse
+@{
+    ViewData["Title"] = "Ürün Güncelle";
+}
+<form asp-area="Admin" asp-controller="Products" asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <div class="mb-3">
+        <label class="form-label">Ad</label>
+        <input name="Name" value="@Model.Name" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Açıklama</label>
+        <textarea name="Description" class="form-control">@Model.Description</textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Fiyat</label>
+        <input name="Price" value="@Model.Price" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Stok</label>
+        <input name="Stock" value="@Model.Stock" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Kategoriler</label>
+        @foreach (var category in (List<CategoryListItemDto>)ViewBag.Categories)
+        {
+            var selected = Model.Categories.Any(c => c.Id == category.Id);
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="CategoryIds" value="@category.Id" checked="@selected" />
+                <label class="form-check-label">@category.Name</label>
+            </div>
+        }
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Yeni Resim</label>
+        <input type="file" name="image" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Güncelle</button>
+</form>
