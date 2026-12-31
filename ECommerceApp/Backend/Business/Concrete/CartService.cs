@@ -97,6 +97,11 @@ public class CartService : ICartService
 
     public async Task<ResponseDTO<CartResponse>> UpdateItemAsync(string userId, CartUpdateItemRequest request, CancellationToken cancellationToken = default)
     {
+        if (request.Quantity <= 0)
+        {
+            return ResponseDTO<CartResponse>.Fail("Miktar 0'dan büyük olmalıdır.", 400);
+        }
+
         var cart = await GetOrCreateCartAsync(userId, cancellationToken);
         var item = cart.CartItems.FirstOrDefault(ci => ci.Id == request.CartItemId);
         if (item is null)
@@ -104,7 +109,19 @@ public class CartService : ICartService
             return ResponseDTO<CartResponse>.Fail("Sepet öğesi bulunamadı.", 404);
         }
 
+        var product = await _unitOfWork.Repository<Product>().GetByIdAsync(item.ProductId, cancellationToken);
+        if (product is null || product.IsDeleted)
+        {
+            return ResponseDTO<CartResponse>.Fail("Ürün bulunamadı.", 404);
+        }
+
+        if (product.Stock < request.Quantity)
+        {
+            return ResponseDTO<CartResponse>.Fail("Yetersiz stok.", 400);
+        }
+
         item.Quantity = request.Quantity;
+        item.UnitPrice = product.Price;
         _unitOfWork.Repository<CartItem>().Update(item);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 

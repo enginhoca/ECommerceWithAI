@@ -26,8 +26,15 @@ public class CartController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Add(int productId, int quantity = 1, CancellationToken cancellationToken = default)
     {
-        await _apiClient.PostAsync<CartAddItemRequest, ResponseDTO<CartResponse>>(
-            "/api/carts/items", new CartAddItemRequest(productId, quantity), cancellationToken);
+        try
+        {
+            await _apiClient.PostAsync<CartAddItemRequest, ResponseDTO<CartResponse>>(
+                "/api/carts/items", new CartAddItemRequest(productId, quantity), cancellationToken);
+        }
+        catch (HttpRequestException ex)
+        {
+            TempData["Error"] = ParseApiMessage(ex.Message);
+        }
 
         return RedirectToAction(nameof(Index));
     }
@@ -36,8 +43,15 @@ public class CartController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Update(int cartItemId, int quantity, CancellationToken cancellationToken = default)
     {
-        await _apiClient.PutAsync<CartUpdateItemRequest, ResponseDTO<CartResponse>>(
-            "/api/carts/items", new CartUpdateItemRequest(cartItemId, quantity), cancellationToken);
+        try
+        {
+            await _apiClient.PutAsync<CartUpdateItemRequest, ResponseDTO<CartResponse>>(
+                "/api/carts/items", new CartUpdateItemRequest(cartItemId, quantity), cancellationToken);
+        }
+        catch (HttpRequestException ex)
+        {
+            TempData["Error"] = ParseApiMessage(ex.Message);
+        }
 
         return RedirectToAction(nameof(Index));
     }
@@ -46,8 +60,31 @@ public class CartController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Remove(int cartItemId, CancellationToken cancellationToken = default)
     {
-        await _apiClient.DeleteAsync($"/api/carts/items/{cartItemId}", cancellationToken);
+        try
+        {
+            await _apiClient.DeleteAsync($"/api/carts/items/{cartItemId}", cancellationToken);
+        }
+        catch (HttpRequestException ex)
+        {
+            TempData["Error"] = ParseApiMessage(ex.Message);
+        }
 
         return RedirectToAction(nameof(Index));
+    }
+    private static string ParseApiMessage(string message)
+    {
+        try
+        {
+            using var document = System.Text.Json.JsonDocument.Parse(message);
+            if (document.RootElement.TryGetProperty("message", out var messageElement))
+            {
+                return messageElement.GetString() ?? message;
+            }
+        }
+        catch
+        {
+        }
+
+        return message;
     }
 }

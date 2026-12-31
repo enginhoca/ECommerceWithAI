@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECommerceApp · .NET 10 (LTS) + Scalar Tek Sayfalık AI Yol Haritası</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    code, .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    html { scroll-behavior: smooth; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; }
+      .print-break-avoid { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen transition-colors duration-200" id="bodyRoot">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur transition-colors no-print" id="topBar">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">.10</div>
+        <span class="text-sm font-bold truncate">ECommerceApp AI Yol Haritası</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnToggleAll" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition whitespace-nowrap">Tüm Detayları Aç</button>
+        <button id="btnPrint" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Yazdır
+        </button>
+        <button id="btnTheme" type="button" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition" aria-label="Tema değiştir">
+          <svg id="iconMoon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="iconSun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
+    <!-- Hero -->
+    <section class="rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-6 sm:p-10 shadow-xl print-break-avoid">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-blue-200 mb-3">
+        <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">.NET 10 (LTS)</span>
+        <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">C# 14</span>
+        <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">EF Core 10</span>
+        <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">OpenAPI 3.1 + Scalar</span>
+        <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15">Controller Tabanlı</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+        ECommerceApp · AI Destekli Geliştirme Yol Haritası
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+        6 projeli N-Tier e-ticaret mimarisini çekirdekten dışa doğru (<span class="mono text-blue-200">Entities → Shared → Data → Business → API → MVC</span>), her biri tek sorumluluklu mikro promptlarla ve doğrulama kapılarıyla inşa etmenin tek sayfalık özeti.
+      </p>
+
+      <!-- KPI Strip -->
+      <div class="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-2xl bg-white/10 border border-white/10 p-3.5">
+          <div class="text-2xl font-extrabold tabular-nums">9</div>
+          <div class="text-xs text-blue-100 mt-0.5">Geliştirme Fazı (8+1)</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/10 p-3.5">
+          <div class="text-2xl font-extrabold tabular-nums">35</div>
+          <div class="text-xs text-blue-100 mt-0.5">Mikro Prompt</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/10 p-3.5">
+          <div class="text-2xl font-extrabold tabular-nums">6</div>
+          <div class="text-xs text-blue-100 mt-0.5">Proje (5 API + MVC)</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/10 p-3.5">
+          <div class="text-2xl font-extrabold tabular-nums">6</div>
+          <div class="text-xs text-blue-100 mt-0.5">AI Aracı Desteği</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Phase Flow Navigation -->
+    <section class="no-print">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500" id="flowHeading">Faz Akışı</h2>
+        
+      </div>
+      <div id="flowStrip" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-9 gap-2"></div>
+    </section>
+
+    <!-- All 7 Phases Timeline -->
+    <section class="space-y-5" id="phasesSection">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">9 Fazlık Geliştirme Haritası</h2>
+        
+      </div>
+      <div id="timelineContainer" class="relative space-y-5"></div>
+    </section>
+
+    <!-- Guardrails: Old vs New -->
+    <section class="print-break-avoid">
+      <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-4">Kırmızı Çizgiler: Eski Kalıp vs. .NET 10 Standardı</h2>
+      <div id="rulesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- AI Tools Compatibility Strip -->
+    <section class="print-break-avoid">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Bireysel Kullanım İçin 6 AI Aracı</h2>
+        <p class="text-xs text-slate-500" id="toolsHint">Kullandığınız AI aracının kural dosyasını proje köküne yerleştirin.</p>
+      </div>
+      <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-4 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2" id="pageFooter">
+      <span>ECommerceApp · .NET 10 (LTS) + C# 14 + EF Core 10 + OpenAPI 3.1 + Scalar</span>
+      <span>Controller tabanlı N-Tier geliştirme yol haritası</span>
+    </footer>
+  </main>
+
+  <script>
+    const PHASES = [
+      {
+        num: 1,
+        short: 'Solution',
+        title: 'Solution İskeleti ve Temel Ayarlar',
+        color: 'bg-slate-800',
+        tags: ['net10.0', '--use-controllers', 'scalar launchUrl'],
+        gate: 'dotnet build tüm 6 projede 0 hata verir.',
+        steps: [
+          { code: '1.1', title: 'Solution ve 6 proje', detail: 'ECommerceApp.slnx (.NET 10 yeni solution formatı) altında Entities, Shared, Data, Business, API (--use-controllers) ve MVC projeleri kurulur.', check: 'ECommerceApp.slnx oluşturuldu, tüm .csproj dosyaları net10.0 ve Minimal API yok.' },
+          { code: '1.2', title: 'Başlangıç ayarları ve /scalar launch URL', detail: 'appsettings.json yer tutucuları (DockerSqlServer, JwtConfig, ApiSettings:BaseUrl) ve launchUrl: "scalar" tanımlanır (/scalar Faz 5.2\'de aktifleşir).', check: 'Gerçek şifre/secret yok, launchUrl "scalar".' }
+        ]
+      },
+      {
+        num: 2,
+        short: 'Entities & Shared',
+        title: 'Entities ve Shared — Domain Modelleri',
+        color: 'bg-indigo-600',
+        tags: ['BaseEntity', 'record DTO', 'C# 14', 'System.Text.Json'],
+        gate: 'Entity ilişkileri onaylı, DTO/Entity ayrımı temiz ve dotnet build geçer.',
+        steps: [
+          { code: '2.1', title: 'Katalog entity modelleri', detail: 'IEntity, BaseEntity, Category, Product ve çoktan-çoğa ProductCategory modelleri.', check: 'Entities başka katmana referans vermiyor.' },
+          { code: '2.2', title: 'Kullanıcı, sepet ve sipariş entity modelleri', detail: 'Microsoft.Extensions.Identity.Stores 10.x eklendikten sonra AppUser (IdentityUser), Cart, CartItem, Order ve OrderItem sınıfları.', check: 'Identity.Stores 10.x yüklü ve nullable uyarısı olmayan temiz navigation property\'ler.' },
+          { code: '2.3', title: 'Enum, Config ve ResponseDTO<T>', detail: 'OrderStatus, Gender, JwtConfig, NoContentDTO ve factory pattern ResponseDTO<T> (C# 14 özellikleriyle).', check: 'System.Text.Json.Serialization.JsonIgnore kullanıldı.' },
+          { code: '2.4', title: 'DTO modelleri (record / class)', detail: 'Auth, Category, Product, Cart ve Order için ayrı DTO klasörleri; değişmez ve değer eşitliği gerektiren DTO\'larda record, form/güncelleme gerekenlerde class kullanılır.', check: 'Uygun DTO\'lar record, IFormFile varsa Microsoft.AspNetCore.Http.Features eklendi ve Entity sızıntısı yok.' }
+        ]
+      },
+      {
+        num: 3,
+        short: 'Data',
+        title: 'EF Core 10 Veri Katmanı ve Migration',
+        color: 'bg-cyan-600',
+        tags: ['EF Core 10', 'Code First', 'Docker SQL Server', 'UnitOfWork'],
+        gate: 'InitialDb migration SQL Server\'da uygulandı.',
+        steps: [
+          { code: '3.1', title: 'AppDbContext ve Fluent API config\'leri', detail: 'Code First yaklaşımıyla EF Core SqlServer 10.x ve Identity.EntityFrameworkCore 10.x üzerinden IdentityDbContext<AppUser> ve Fluent API config\'leri.', check: 'Data\'da AutoMapper yok, Identity.EF 10.x yüklü.' },
+          { code: '3.2', title: 'Seed data ve soft-delete filtresi', detail: 'Admin/Normal rolleri, 2 örnek kullanıcı, başlangıç sepetleri ve Order Named Query Filter.', check: 'Named Query Filter (soft-delete) eklendi.' },
+          { code: '3.3', title: 'Repository ve UnitOfWork', detail: 'IGenericRepository<T> (doğru yazım), GenericRepository<T>, IUnitOfWork ve UnitOfWork.', check: 'Async metotlar ve CancellationToken desteği var.' },
+          { code: '3.4', title: 'Docker SQL Server compose.yaml ve container kurulumu', detail: 'compose.yaml (SQL Server 2022, kalıcı volume, healthcheck), .env.example / .gitignore ayarı ve docker compose up -d ile container başlatma.', check: '.env .gitignore içinde ve SQL Server container healthy/running durumunda.' },
+          { code: '3.5', title: 'İlk migration ve SQL Server doğrulama', detail: 'API/Program.cs\'ye AddDbContext (veya DesignTimeFactory) eklenip dotnet-ef 10.x + Design 10.x ile Code First InitialDb uygulanır.', check: 'Docker SQL Server\'da tablolar ve seed veriler oluştu.' }
+        ]
+      },
+      {
+        num: 4,
+        short: 'Business',
+        title: 'Business — İş Kuralları, Servisler ve Validasyon',
+        color: 'bg-violet-600',
+        tags: ['AutoMapper', 'LinqKit', 'Async Validation'],
+        gate: '7 servis arayüzü, somut sınıflar ve mapping profilleri derlenir.',
+        steps: [
+          { code: '4.1', title: 'Servis arayüzleri ve AutoMapper profilleri', detail: '7 I*Service arayüzü ve eşleme profilleri Business katmanında kurulur.', check: 'Tüm dönüş tipleri ResponseDTO<T>.' },
+          { code: '4.2', title: 'CategoryService ve ProductService', detail: 'LinqKit ile dinamik filtreleme ve kategoriye göre soft-delete.', check: 'İş katmanında HttpContext bağımlılığı yok.' },
+          { code: '4.3', title: 'CartService, OrderService ve ImageService', detail: 'Sepet/sipariş stok ve boş sepet kontrolleri, görsel yüklemede uzantı denetimi.', check: 'Hatalı durumlar Fail ResponseDTO dönüyor.' },
+          { code: '4.4', title: 'AuthService, AccountService ve validasyon', detail: 'System.IdentityModel.Tokens.Jwt ile JWT üretimi, kullanıcı güncelleme ve tutarlı validasyon akışı.', check: 'JwtConfig değerleri config\'den okunuyor.' }
+        ]
+      },
+      {
+        num: 5,
+        short: 'Backend API',
+        title: 'REST API, JWT ve OpenAPI 3.1 + Scalar',
+        color: 'bg-blue-600',
+        tags: ['Controller', 'JWT 10.x', 'Scalar.AspNetCore'],
+        gate: 'Tüm uç noktalar /scalar üzerinde uçtan uca test edildi.',
+        steps: [
+          { code: '5.1', title: 'CustomControllerBase ve Program.cs (DI + Identity + JWT)', detail: 'CreateResult<T>, GetUserId, Identity kuralları ve JwtBearer 10.x yapılandırması.', check: 'Minimal API yok; app.MapControllers() aktif.' },
+          { code: '5.2', title: 'OpenAPI 3.1 ve Scalar.AspNetCore kurulumu', detail: 'AddOpenApi(), MapOpenApi() ve yalnızca Development\'ta MapScalarApiReference() + Bearer transformer.', check: 'Swashbuckle/Swagger hiçbir yerde yok.' },
+          { code: '5.3', title: 'AuthController ve AccountController', detail: 'Login/Register herkese açık, Account [Authorize] korumalı.', check: '/scalar üzerinden JWT alınabiliyor.' },
+          { code: '5.4', title: 'CategoriesController ve ProductsController', detail: 'Okuma açık, yazma/silme [Authorize(Roles = "Admin")] korumalı.', check: 'Yetkisiz yazma isteği 401/403 dönüyor.' },
+          { code: '5.5', title: 'CartsController ve OrdersController', detail: 'userId parametresi yerine her zaman GetUserId() ile token\'dan kimlik alınır.', check: 'Sepet → sipariş akışı /scalar\'da çalışıyor.' }
+        ]
+      },
+      {
+        num: 6,
+        short: 'Frontend MVC',
+        title: 'Frontend MVC, Cookie Auth ve Admin Area',
+        color: 'bg-emerald-600',
+        tags: ['Cookie Auth', 'IHttpClientFactory', 'Admin Area'],
+        gate: 'Login → Sepet → Sipariş → Admin CRUD akışı çalışır.',
+        steps: [
+          { code: '6.1', title: 'MVC Program.cs iskeleti', detail: 'NToastNotify paketiyle Cookie Auth, HttpContextAccessor ve Admin Area route.', check: 'UseAuthentication() çağrısı UseAuthorization() öncesinde.' },
+          { code: '6.2', title: 'IHttpClientFactory ve DelegatingHandler', detail: 'Cookie içindeki access_token Bearer başlığına eklenir; BaseUrl appsettings.json\'dan okunur.', check: 'new HttpClient() ve Newtonsoft.Json yok.' },
+          { code: '6.3', title: 'AuthController ve AccountController', detail: 'System.IdentityModel.Tokens.Jwt ile JWT okunur, claim ve access_token Cookie\'ye yazılır.', check: 'Logout sonrası korumalı rota /Auth/Login\'e atar.' },
+          { code: '6.4', title: 'Vitrin Controller\'ları ve ViewComponent\'ler', detail: 'Home, Cart, Order controller\'ları ve 7 ViewComponent typed client kullanır.', check: 'Ana sayfa ve sepet/sipariş akışı hatasız.' },
+          { code: '6.5', title: 'Areas/Admin CRUD ekranları', detail: '[Area("Admin")] + [Authorize(Roles = "Admin")] ile kategori, ürün, sipariş yönetimi.', check: 'Normal kullanıcı /admin için AccessDenied alır.' }
+        ]
+      },
+      {
+        num: 7,
+        short: 'MongoDB Log',
+        title: '(Bonus): MongoDB ile İzole API Loglama (Yerel)',
+        color: 'bg-teal-600',
+        tags: ['Bonus', 'MongoDB', 'NoSQL', 'Docker'],
+        gate: 'Ana SQL akışları etkilenmeden API logları yerel Docker MongoDB\'de toplanır.',
+        steps: [
+          { code: '7.1', title: 'Docker MongoDB ve MongoDB.Driver kurulumu', detail: 'Mevcut compose.yaml\'a mongodb servisi eklenir; SQL katmanlarına dokunmadan API\'de MongoDB.Driver, AppLog (record) ve IMongoLogService kurulur.', check: 'Entities/Data/Business katmanları MongoDB\'den tamamen bağımsız.' },
+          { code: '7.2', title: 'Hata-izole RequestLoggingMiddleware ve LogsController', detail: 'try/catch ve console fallback ile istek logları yazılır; Admin korumalı GET /logs ucu eklenir.', check: 'Mongo kapalıyken bile ana API çalışır; şifre/token loglanmaz.' }
+        ]
+      },
+      {
+        num: 8,
+        short: 'Denetim',
+        title: 'Gözlemlenebilirlik, Güvenlik ve AI Denetimi',
+        color: 'bg-amber-600',
+        tags: ['Health & Tracing', '/health', 'Code Review'],
+        gate: 'Kritik ve orta seviye tüm denetim bulguları kapalı.',
+        steps: [
+          { code: '8.1', title: 'OpenTelemetry ve /health endpoint\'i', detail: 'OpenTelemetry.* paketleriyle tracing ve yerleşik AddHealthChecks ile /health ucu.', check: 'İş endpoint\'leri Controller yapısında kaldı.' },
+          { code: '8.2', title: '.NET 10 ve Swagger kalıntı taraması', detail: 'net8.0/9.0, Swashbuckle, Newtonsoft, new HttpClient(), Data\'da AutoMapper veya MongoDB sızıntısı taraması.', check: 'Tüm yasak kalıplar 0 eşleşme döndürdü.' },
+          { code: '8.3', title: 'Güvenlik ve mimari code review', detail: 'Eksik [Authorize], MongoDB log güvenliği, JwtConfig secret yönetimi ve tekrar eden kod raporu.', check: 'Kritik/Orta bulgular düzeltilip son build alındı.' }
+        ]
+      },
+      {
+        num: 9,
+        short: 'CI/CD & Yayın',
+        title: 'CI/CD ve Yayınlama (PostgreSQL + MongoDB Atlas + GitHub Actions → Render.com)',
+        color: 'bg-rose-600',
+        tags: ['PostgreSQL', 'MongoDB Atlas', 'GitHub Actions', 'Render.com'],
+        gate: 'GitHub Actions yeşil, PostgreSQL ve MongoDB Atlas canlıda, API + MVC Render üzerinde çalışıyor.',
+        steps: [
+          { code: '9.1', title: 'SQL Server → PostgreSQL geçişi (Npgsql 10.x)', detail: 'Data katmanında Npgsql 10.x ile UseNpgsql\'e geçilir; eski migration\'lar temizlenip PostgreSQL uyumlu InitialDb üretilir.', check: 'Npgsql 10.x yüklü, SqlServer kaldırıldı ve DateTime UTC uyumlu.' },
+          { code: '9.2', title: 'API ve MVC için multi-stage Dockerfile', detail: 'sdk:10.0 → aspnet:10.0 ile ayrı Dockerfile\'lar, .dockerignore ve Render dinamik PORT desteği hazırlanır.', check: 'ASPNETCORE_URLS dinamik PORT\'a bağlı ve .dockerignore eksiksiz.' },
+          { code: '9.3', title: 'Render.com: PostgreSQL, MongoDB Atlas ve Web Services', detail: 'Render PostgreSQL, ücretsiz Atlas M0 cluster, 2 Docker Web Service, Env Vars ve Deploy Hook URL\'leri tek seferde kurulur.', check: 'Tüm bağlantı bilgileri Render Environment Variables\'da tanımlı.' },
+          { code: '9.4', title: 'GitHub Actions CI/CD workflow ve Secrets', detail: '.github/workflows/ci-cd.yml ile build/test sonrası Render Deploy Hook tetiklenir; GitHub Secrets ayarları tamamlanır.', check: 'Secret\'lar GitHub\'da tanımlı ve main push sonrası deploy tetikleniyor.' },
+          { code: '9.5', title: 'Canlı migration, Atlas log ve smoke test', detail: 'Canlı migration, Render /health kontrolü, Atlas koleksiyon kontrolü ve uçtan uca akış doğrulaması yapılır.', check: 'Canlı /health 200 OK, PostgreSQL ve Atlas logları çalışıyor.' }
+        ]
+      }
+    ];
+
+    const RULES = [
+      { bad: 'Swashbuckle / AddSwaggerGen()', good: 'Microsoft.AspNetCore.OpenApi + Scalar.AspNetCore' },
+      { bad: 'Minimal API (app.MapGet / MapPost)', good: 'CustomControllerBase + Controller sınıfları' },
+      { bad: 'Newtonsoft.Json', good: 'System.Text.Json (modern JSON standardı)' },
+      { bad: 'new HttpClient() + sabit localhost', good: 'IHttpClientFactory + DelegatingHandler + BaseUrl' },
+      { bad: 'Sadece app.UseAuthorization()', good: 'Açık UseAuthentication() → UseAuthorization()' },
+      { bad: 'Data katmanında AutoMapper', good: 'AutoMapper yalnızca Business katmanında' },
+      { bad: 'Tüm DTO\'larda alışkanlıkla class kullanmak', good: 'Uygun DTO\'larda record (immutable / değer eşitliği)' },
+      { bad: 'Eski .sln çözüm dosyası', good: '.NET 10 varsayılanı .slnx formatı' },
+      { bad: 'Render\'da SQL Server connection string bırakmak', good: 'Npgsql 10.x + Render PostgreSQL + Env Vars' },
+      { bad: 'Log hatasının ana API isteğini düşürmesi', good: 'İzole MongoDB log + try/catch console fallback' }
+    ];
+
+    const TOOLS = [
+      { name: 'Antigravity', file: 'GEMINI.md / AGENTS.md', note: 'Alt klasör taraması yapmadığı için kuralları kökte düz tutun.' },
+      { name: 'GitHub Copilot', file: '.github/copilot-instructions.md', note: 'Proje kökünde otomatik okunur; tüm oturumlara uygulanır.' },
+      { name: 'Groq Build (Cursor)', file: '.cursor/rules/dotnet10.mdc', note: 'alwaysApply: true ile her sohbette etkin olur.' },
+      { name: 'Codex', file: 'AGENTS.md', note: 'Boyut sınırına takılmamak için öz ve net kurallar yazın.' },
+      { name: 'Claude Code', file: 'CLAUDE.md', note: 'Kök dizinde bırakıldığında her oturumda otomatik okunur.' },
+      { name: 'Kilo Code', file: '.kilocode/rules/dotnet10.md', note: 'AGENTS.md veya .kilocode/rules/*.md üzerinden tüm modlarda okunur.' }
+    ];
+
+    let state = {
+      dark: false,
+      allExpanded: false,
+      openSteps: new Set()
+    };
+
+    function applyTheme() {
+      const body = document.getElementById('bodyRoot');
+      const topBar = document.getElementById('topBar');
+      const flowHeading = document.getElementById('flowHeading');
+            const toolsHint = document.getElementById('toolsHint');
+      const footer = document.getElementById('pageFooter');
+
+      if (state.dark) {
+        body.className = 'bg-slate-950 text-slate-100 min-h-screen transition-colors duration-200';
+        topBar.className = 'sticky top-0 z-30 border-b border-slate-800 bg-slate-950/90 backdrop-blur transition-colors no-print';
+        flowHeading.className = 'text-xs font-bold uppercase tracking-wider text-slate-400';
+        toolsHint.className = 'text-xs text-slate-400';
+        footer.className = 'pt-4 border-t border-slate-800 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2';
+      } else {
+        body.className = 'bg-slate-50 text-slate-900 min-h-screen transition-colors duration-200';
+        topBar.className = 'sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur transition-colors no-print';
+        flowHeading.className = 'text-xs font-bold uppercase tracking-wider text-slate-500';
+        toolsHint.className = 'text-xs text-slate-500';
+        footer.className = 'pt-4 border-t border-slate-200 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2';
+      }
+      document.getElementById('iconMoon').classList.toggle('hidden', state.dark);
+      document.getElementById('iconSun').classList.toggle('hidden', !state.dark);
+    }
+
+    function renderFlowStrip() {
+      const el = document.getElementById('flowStrip');
+      el.innerHTML = PHASES.map(p => {
+        const cardCls = state.dark
+          ? 'bg-slate-900 border-slate-800 hover:border-blue-500 text-slate-100'
+          : 'bg-white border-slate-200 hover:border-blue-400 text-slate-900';
+        const subCls = state.dark ? 'text-slate-400' : 'text-slate-500';
+        return `
+          <a href="#phase-${p.num}" class="block rounded-xl border p-3 transition shadow-sm ${cardCls}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold text-white ${p.color}">F${p.num}</span>
+              <span class="text-[11px] font-medium tabular-nums ${subCls}">${p.steps.length} adım</span>
+            </div>
+            <div class="text-xs font-bold mt-2 truncate">${p.short}</div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function renderTimeline() {
+      const el = document.getElementById('timelineContainer');
+      el.innerHTML = PHASES.map(p => {
+        const cardCls = state.dark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200';
+        const tagCls = state.dark ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-600';
+        const stepRowCls = state.dark
+          ? 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
+          : 'bg-slate-50 border-slate-200/80 hover:border-blue-300';
+        const gateCls = state.dark
+          ? 'bg-emerald-950/40 border-emerald-900/60 text-emerald-300'
+          : 'bg-emerald-50 border-emerald-200 text-emerald-800';
+        const subCls = state.dark ? 'text-slate-400' : 'text-slate-500';
+
+        const stepsHtml = p.steps.map(s => {
+          const isOpen = state.allExpanded || state.openSteps.has(s.code);
+          return `
+            <div class="rounded-xl border transition ${stepRowCls}">
+              <button type="button" data-step="${s.code}" class="w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="mono text-[11px] font-semibold text-blue-600 shrink-0">${s.code}</span>
+                  <span class="text-sm font-medium truncate">${s.title}</span>
+                </div>
+                <svg class="w-4 h-4 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''} ${subCls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              ${isOpen ? `
+              <div class="px-3.5 pb-3 pt-0.5 text-xs space-y-1.5 border-t ${state.dark ? 'border-slate-800 text-slate-300' : 'border-slate-200/70 text-slate-600'}">
+                <p class="pt-2 leading-relaxed">${s.detail}</p>
+                <p class="${state.dark ? 'text-emerald-400' : 'text-emerald-700'} font-medium">✓ Kontrol: ${s.check}</p>
+              </div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article id="phase-${p.num}" class="scroll-mt-20 rounded-2xl border p-5 sm:p-6 shadow-sm print-break-avoid ${cardCls}">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl ${p.color} text-white flex flex-col items-center justify-center shrink-0 font-bold shadow-sm">
+                  <span class="text-[9px] opacity-80 leading-none">FAZ</span>
+                  <span class="text-base leading-tight">${p.num}</span>
+                </div>
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold tracking-tight">${p.title}</h3>
+                  <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+                    ${p.tags.map(t => `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${tagCls}">${t}</span>`).join('')}
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 text-xs font-semibold ${subCls} shrink-0">
+                <span class="px-2.5 py-1 rounded-full border ${state.dark ? 'border-slate-700' : 'border-slate-200'}">${p.steps.length} mikro adım</span>
+              </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${stepsHtml}
+            </div>
+
+            <div class="mt-4 rounded-xl border px-3.5 py-2.5 text-xs font-medium flex items-center gap-2 ${gateCls}">
+              <span class="font-bold uppercase tracking-wider text-[10px]">Çıkış Kapısı</span>
+              <span class="opacity-50">·</span>
+              <span>${p.gate}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      el.querySelectorAll('[data-step]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const code = btn.getAttribute('data-step');
+          if (state.allExpanded) {
+            state.allExpanded = false;
+            state.openSteps = new Set(PHASES.flatMap(ph => ph.steps.map(st => st.code)));
+            state.openSteps.delete(code);
+            document.getElementById('btnToggleAll').textContent = 'Tüm Detayları Aç';
+          } else if (state.openSteps.has(code)) {
+            state.openSteps.delete(code);
+          } else {
+            state.openSteps.add(code);
+          }
+          renderTimeline();
+        });
+      });
+    }
+
+    function renderRules() {
+      const el = document.getElementById('rulesGrid');
+      el.innerHTML = RULES.map(r => {
+        const cls = state.dark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200';
+        return `
+          <div class="rounded-2xl border p-4 shadow-sm ${cls}">
+            <div class="text-xs font-medium text-rose-500 line-through">${r.bad}</div>
+            <div class="text-sm font-semibold mt-1.5 ${state.dark ? 'text-emerald-400' : 'text-emerald-700'}">→ ${r.good}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTools() {
+      const el = document.getElementById('toolsGrid');
+      el.innerHTML = TOOLS.map(t => {
+        const cls = state.dark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200';
+        const codeCls = state.dark ? 'bg-blue-950/60 text-blue-300' : 'bg-blue-50 text-blue-700';
+        const subCls = state.dark ? 'text-slate-400' : 'text-slate-600';
+        return `
+          <div class="rounded-2xl border p-4 shadow-sm ${cls}">
+            <div class="text-sm font-bold">${t.name}</div>
+            <code class="inline-block mt-1.5 px-2 py-0.5 rounded text-[11px] font-medium ${codeCls}">${t.file}</code>
+            <p class="mt-2 text-xs leading-relaxed ${subCls}">${t.note}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderFlowStrip();
+      renderTimeline();
+      renderRules();
+      renderTools();
+    }
+
+    document.getElementById('btnToggleAll').addEventListener('click', () => {
+      state.allExpanded = !state.allExpanded;
+      if (!state.allExpanded) state.openSteps.clear();
+      document.getElementById('btnToggleAll').textContent = state.allExpanded ? 'Tüm Detayları Kapat' : 'Tüm Detayları Aç';
+      renderTimeline();
+    });
+
+    document.getElementById('btnPrint').addEventListener('click', () => {
+      state.allExpanded = true;
+      document.getElementById('btnToggleAll').textContent = 'Tüm Detayları Kapat';
+      renderTimeline();
+      setTimeout(() => window.print(), 100);
+    });
+
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      state.dark = !state.dark;
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
